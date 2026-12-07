@@ -63,3 +63,48 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
+
+// RAMI'S ARTISTRY - WHATSAPP BOOKINGS
+
+const bookingForm = document.getElementById("bookingForm");
+
+if (bookingForm) {
+
+    bookingForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        // CHANGE THIS TO YOUR WHATSAPP NUMBER
+        // Include your country code, without + or spaces.
+        const businessWhatsApp = "26776301910";
+
+        const name = document.getElementById("name").value;
+        const phone = document.getElementById("phone").value;
+        const service = document.getElementById("service").value;
+        const date = document.getElementById("date").value;
+        const message = document.getElementById("message").value;
+
+        const whatsappMessage =
+`💜 RAMI'S ARTISTRY - NEW BOOKING 💜
+
+Hello! I would like to book an appointment.
+
+👤 Name: ${name}
+📞 Phone: ${phone}
+💅 Service: ${service}
+📅 Preferred date: ${date}
+
+✨ Additional details:
+${message || "No additional details."}
+
+Thank you!`;
+
+        const whatsappURL =
+            "https://wa.me/" + businessWhatsApp +
+            "?text=" + encodeURIComponent(whatsappMessage);
+
+        window.open(whatsappURL, "_blank");
+
+    });
+
+}
