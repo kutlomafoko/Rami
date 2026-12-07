@@ -393,4 +393,46 @@ Thank you!`;
 });
 
     
-        
+
+
+/* =========================================
+   SERVICES PAGE - WATER RIPPLE INTERACTION
+========================================= */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const serviceCards = document.querySelectorAll(
+        ".liquid-service-card"
+    );
+
+    serviceCards.forEach(card => {
+
+        card.addEventListener("click", event => {
+
+            // Find where the user touched the card
+            const rect = card.getBoundingClientRect();
+
+            const x = event.clientX - rect.left;
+            const y = event.clientY - rect.top;
+
+            card.style.setProperty("--ripple-x", x + "px");
+            card.style.setProperty("--ripple-y", y + "px");
+
+            // Restart the ripple animation
+            card.classList.remove("ripple-active");
+            void card.offsetWidth;
+            card.classList.add("ripple-active");
+
+            // Highlight the selected service
+            serviceCards.forEach(item => {
+                item.classList.remove("selected");
+            });
+
+            card.classList.add("selected");
+
+        });
+
+    });
+
+});
+
