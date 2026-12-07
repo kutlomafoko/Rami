@@ -837,7 +837,7 @@ footer {
 }
 
 .gallery-header .brand {
-    color: white;
+    color: dark purple;
 }
 
 .gallery-header .nav-links a {
@@ -1919,50 +1919,721 @@ footer {
     }
 }
 
-/* SERVICES */
 
-.service-grid {
+/* =========================================
+   RAMI'S ARTISTRY - SERVICES SHOWROOM
+   Cyan + Purple Liquid Glass
+   ========================================= */
+
+.services-page {
+    background:
+        radial-gradient(ellipse at 15% 15%, #402064 0%, transparent 38%),
+        radial-gradient(ellipse at 85% 45%, #073b59 0%, transparent 38%),
+        linear-gradient(145deg, #080714, #100a20 55%, #061521);
+
+    color: #f8f2ff;
+    overflow-x: hidden;
+}
+
+.services-page .services-showroom {
+    position: relative;
+    isolation: isolate;
+}
+
+
+/* HERO SECTION */
+
+.services-page .services-hero {
+    min-height: 570px;
+    padding: 75px 9% 85px;
     display: grid;
-    grid-template-columns: repeat(2,1fr);
-    gap: 22px;
-    max-width: 900px;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 55px;
+    position: relative;
+    overflow: hidden;
+}
+
+.services-page .services-hero-copy {
+    position: relative;
+    z-index: 2;
+}
+
+.services-page .services-eyebrow {
+    color: #c69aff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.services-page .services-eyebrow span {
+    display: inline-block;
+    width: 28px;
+    height: 2px;
+    margin: 0 8px 3px 0;
+    background: linear-gradient(90deg, #b45cff, #55e7ff);
+}
+
+.services-page .services-hero h1 {
+    color: #fff;
+    font: 600 clamp(45px, 6vw, 78px)/1.08 'Playfair Display', serif;
+    margin: 0 0 22px;
+}
+
+.services-page .services-hero h1 em,
+.services-page .services-section-heading h2 em,
+.services-page .services-cta h2 em {
+    font-weight: 500;
+    font-style: italic;
+    background: linear-gradient(100deg, #c27aff, #62e4ff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.services-page .services-intro {
+    max-width: 430px;
+    color: #c7badb;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 28px;
+}
+
+.services-page .showroom-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 23px;
+    border-radius: 30px;
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    background: linear-gradient(110deg, #7836bd, #275b9c, #087e9e);
+    border: 1px solid #9d8aff;
+    box-shadow: 0 0 20px #8c45e755, inset 0 0 12px #ffffff20;
+    transition: .3s ease;
+}
+
+.services-page .showroom-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 28px #5bdfff88, 0 0 35px #963dce55;
+}
+
+
+/* HERO IMAGE ORBIT */
+
+.services-page .hero-orbit {
+    position: relative;
+    width: min(100%, 390px);
+    aspect-ratio: 1;
+    margin: auto;
+    padding: 15px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #b45cff, #4ee5ff, #7729bd);
+    box-shadow:
+        0 0 25px #9c4aff66,
+        0 0 65px #19cfff35;
+    animation: orbitFloat 5s ease-in-out infinite;
+}
+
+.services-page .hero-orbit img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid #130c24;
+    display: block;
+}
+
+.services-page .orbit-ring {
+    position: absolute;
+    inset: -18px;
+    border: 1px solid #6ce7ff99;
+    border-radius: 50%;
+    box-shadow: 0 0 18px #8e4aff66;
+    animation: ringPulse 4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.services-page .orbit-glow {
+    position: absolute;
+    inset: -35px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #9b50ff22, transparent 65%);
+    z-index: -1;
+}
+
+.services-page .orbit-label {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    padding: 12px 20px;
+    border: 1px solid #a78aff88;
+    border-radius: 30px;
+    background: #160d2bdc;
+    color: #e9dfff;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 0 20px #8b42df66;
+    font: italic 14px 'Playfair Display', serif;
+}
+
+.services-page .orbit-label span {
+    color: #6ce5ff;
+    margin-right: 7px;
+}
+
+
+/* FLOATING WATER DROPLETS */
+
+.services-page .water-drop {
+    position: absolute;
+    width: 13px;
+    height: 18px;
+    border-radius: 60% 40% 65% 35%;
+    transform: rotate(45deg);
+    background: linear-gradient(135deg, #ffffff, #55dfff 40%, #873bdb);
+    box-shadow: 0 0 15px #5edfff99;
+    opacity: .75;
+    pointer-events: none;
+    animation: dropletFloat 5s ease-in-out infinite;
+}
+
+.services-page .drop-one {
+    top: 15%;
+    left: 49%;
+}
+
+.services-page .drop-two {
+    bottom: 15%;
+    left: 7%;
+    animation-delay: 1.5s;
+}
+
+.services-page .drop-three {
+    top: 25%;
+    right: 8%;
+    animation-delay: 2.5s;
+}
+
+.services-page .hero-water {
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    border: 1px solid #6b55d833;
+    pointer-events: none;
+}
+
+.services-page .water-one {
+    top: -170px;
+    right: 15%;
+    box-shadow: 0 0 50px #9b4cff22;
+}
+
+.services-page .water-two {
+    bottom: -190px;
+    left: 15%;
+    border-color: #4adfff33;
+    box-shadow: 0 0 50px #38dfff22;
+}
+
+
+/* SERVICES SECTION */
+
+.services-page .services-section {
+    padding: 65px 8% 75px;
+    position: relative;
+}
+
+.services-page .services-section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.services-page .services-section-heading h2 {
+    color: #fff;
+    font: 600 clamp(30px, 4vw, 45px) 'Playfair Display', serif;
+    margin: 10px 0;
+}
+
+.services-page .services-section-heading > p:last-child {
+    color: #b8aacd;
+    font-size: 13px;
+}
+
+
+/* LIQUID GLASS SERVICE GRID */
+
+.services-page .liquid-service-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    max-width: 1050px;
     margin: auto;
 }
 
-.service-card {
-    padding: 30px;
-    border-radius: 26px;
+.services-page .liquid-service-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(130px, .85fr) 1.15fr;
+    align-items: center;
+    gap: 22px;
+    padding: 20px;
+    min-width: 0;
+    border-radius: 28px;
+    overflow: hidden;
+    isolation: isolate;
+
+    background:
+        linear-gradient(135deg,
+            rgba(130, 74, 190, .19),
+            rgba(20, 104, 139, .16),
+            rgba(255, 255, 255, .045));
+
+    border: 1px solid rgba(147, 137, 255, .42);
+
+    box-shadow:
+        0 12px 35px #00000055,
+        inset 0 1px 1px #ffffff30,
+        0 0 18px #873de522;
+
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+
+    transition:
+        transform .4s cubic-bezier(.2,.8,.2,1),
+        border-color .4s,
+        box-shadow .4s;
 }
 
-.service-card.featured {
-    background: linear-gradient(145deg,#f4eaffdd,#fff);
+
+/* GLASS SHIMMER */
+
+.services-page .liquid-service-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: .6;
+    background:
+        linear-gradient(115deg,
+            transparent 15%,
+            rgba(255,255,255,.10) 35%,
+            transparent 52%);
+    transform: translateX(-120%);
+    transition: transform .8s ease;
 }
 
-.service-icon {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
+.services-page .liquid-service-card:hover::before,
+.services-page .liquid-service-card.selected::before {
+    transform: translateX(120%);
+}
+
+
+/* POP-OUT EFFECT */
+
+.services-page .liquid-service-card:hover,
+.services-page .liquid-service-card.selected {
+    transform: translateY(-9px) scale(1.025);
+    border-color: #6ce7ff;
+    box-shadow:
+        0 20px 45px #00000070,
+        0 0 20px #a44cff66,
+        0 0 35px #32dfff44,
+        inset 0 0 20px #ffffff0c;
+}
+
+
+/* SERVICE IMAGE */
+
+.services-page .service-photo {
+    height: 220px;
+    min-width: 0;
+    position: relative;
+    overflow: hidden;
+    border-radius: 21px;
+    border: 1px solid #a98aff99;
+    box-shadow: 0 0 18px #9c4aff33;
+}
+
+.services-page .service-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .7s ease;
+}
+
+.services-page .liquid-service-card:hover .service-photo img,
+.services-page .liquid-service-card.selected .service-photo img {
+    transform: scale(1.09);
+}
+
+.services-page .photo-number {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 7px 11px;
+    border-radius: 20px;
+    background: #160d2bcc;
+    border: 1px solid #8b7cff99;
+    color: #c9f5ff;
+    font-size: 11px;
+    backdrop-filter: blur(10px);
+}
+
+
+/* SERVICE INFORMATION */
+
+.services-page .service-content {
+    min-width: 0;
+    position: relative;
+    z-index: 1;
+}
+
+.services-page .service-category {
+    color: #71dfff;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.services-page .service-content h3 {
+    color: #fff;
+    font: 600 23px 'Playfair Display', serif;
+    margin: 0 0 10px;
+}
+
+.services-page .service-description {
+    color: #c5bad5;
+    font-size: 12px;
+    line-height: 1.7;
+    min-height: 58px;
+}
+
+.services-page .service-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 17px 0;
+}
+
+.services-page .service-price {
+    color: #d8aaff;
+    font: 600 29px 'Playfair Display', serif;
+    text-shadow: 0 0 15px #a84cff55;
+}
+
+.services-page .service-price small {
+    color: #a9dfff;
+    font: 11px 'DM Sans', sans-serif;
+}
+
+.services-page .service-symbol {
     display: grid;
     place-items: center;
-    background: #eadcf8;
-    color: var(--purple);
-    font-size: 24px;
+    width: 39px;
+    height: 39px;
+    border-radius: 50%;
+    color: #8ceaff;
+    font-size: 22px;
+    border: 1px solid #9c83ff;
+    background: linear-gradient(135deg, #823dc955, #147b9b55);
+    box-shadow: 0 0 15px #8b4cff55;
 }
 
-.service-card h2 {
-    font-size: 27px;
+.services-page .service-book {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 11px 15px;
+    border-radius: 25px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 700;
+    background: linear-gradient(100deg, #7836bd, #185f9e);
+    border: 1px solid #83dfff;
+    box-shadow: 0 0 13px #6d50d966;
+    transition: .3s ease;
 }
 
-.price {
-    font: 600 30px 'Playfair Display';
-    color: var(--purple);
-    margin: 20px 0 14px;
+.services-page .service-book:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 22px #4ce3ff99;
 }
 
-.price small {
-    font: 12px 'DM Sans';
-    color: var(--muted);
+
+/* WATER RIPPLE WHEN CARD IS TAPPED */
+
+.services-page .liquid-service-card::after {
+    content: "";
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    left: var(--ripple-x, 50%);
+    top: var(--ripple-y, 50%);
+    transform: translate(-50%, -50%) scale(0);
+    border: 2px solid rgba(110, 226, 255, .8);
+    border-radius: 50%;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 0;
 }
+
+.services-page .liquid-service-card.ripple-active::after {
+    animation: serviceRipple .85s ease-out;
+}
+
+
+/* FEATURED CARD */
+
+.services-page .featured-service {
+    border-color: #9b68e8;
+    box-shadow:
+        0 12px 35px #00000055,
+        0 0 20px #8e48dc33,
+        inset 0 0 20px #9d63e411;
+}
+
+
+/* PRICE NOTE */
+
+.services-page .services-price-note {
+    max-width: 750px;
+    margin: 38px auto 0;
+    padding: 16px 22px;
+    border: 1px solid #69dfff66;
+    border-radius: 30px;
+    background: #11152bbd;
+    color: #c9bddb;
+    text-align: center;
+    font-size: 11px;
+    line-height: 1.7;
+    box-shadow: 0 0 20px #4bdfff22;
+    backdrop-filter: blur(15px);
+}
+
+.services-page .services-price-note span {
+    color: #75e5ff;
+    font-size: 17px;
+    margin-right: 8px;
+}
+
+
+/* FINAL BOOKING SECTION */
+
+.services-page .services-cta {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    margin: 25px 8% 75px;
+    padding: 55px 25px;
+    border-radius: 32px;
+    border: 1px solid #8f73e999;
+    background: linear-gradient(120deg,
+        rgba(95, 39, 151, .38),
+        rgba(13, 94, 126, .30),
+        rgba(80, 39, 130, .38));
+    box-shadow:
+        0 0 30px #8b43d933,
+        inset 0 0 25px #ffffff0b;
+    backdrop-filter: blur(20px);
+}
+
+.services-page .services-cta h2 {
+    color: #fff;
+    font: 600 clamp(30px, 4vw, 45px) 'Playfair Display', serif;
+    margin: 12px 0;
+}
+
+.services-page .services-cta > p:not(.services-eyebrow) {
+    color: #c9bddb;
+    margin-bottom: 25px;
+}
+
+.services-page .cta-water-glow {
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    top: -150px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: #5de6ff55;
+    filter: blur(75px);
+    pointer-events: none;
+}
+
+
+/* FOOTER COLOURS ONLY */
+
+.services-page footer {
+    color: #bcaed1;
+}
+
+
+/* ANIMATIONS */
+
+@keyframes serviceRipple {
+    0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: .9;
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(22);
+        opacity: 0;
+    }
+}
+
+@keyframes orbitFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(0);
+    }
+
+    50% {
+        transform: translateY(-12px) rotate(2deg);
+    }
+}
+
+@keyframes ringPulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: .65;
+    }
+
+    50% {
+        transform: scale(1.04);
+        opacity: 1;
+    }
+}
+
+@keyframes dropletFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(45deg);
+    }
+
+    50% {
+        transform: translateY(-18px) rotate(55deg);
+    }
+}
+
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width:850px) {
+    .services-page .services-hero {
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+
+    .services-page .liquid-service-card {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .services-page .service-photo {
+        height: 210px;
+    }
+}
+
+@media(max-width:600px) {
+    .services-page .services-hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 55px 7% 65px;
+        gap: 40px;
+    }
+
+    .services-page .services-intro {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .services-page .hero-orbit {
+        width: min(78vw, 320px);
+    }
+
+    .services-page .services-section {
+        padding: 50px 6%;
+    }
+
+    .services-page .liquid-service-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .services-page .liquid-service-card {
+        grid-template-columns:  minmax(105px, .8fr) 1.2fr;
+        padding: 13px;
+        gap: 14px;
+    }
+
+    .services-page .service-photo {
+        height: 205px;
+    }
+
+    .services-page .service-content h3 {
+        font-size: 20px;
+    }
+
+    .services-page .service-description {
+        font-size: 11px;
+        min-height: 0;
+    }
+
+    .services-page .service-price {
+        font-size: 25px;
+    }
+
+    .services-page .service-symbol {
+        width: 33px;
+        height: 33px;
+    }
+
+    .services-page .service-book {
+        padding: 10px 11px;
+        font-size: 10px;
+    }
+
+    .services-page .services-cta {
+        margin: 15px 5% 55px;
+        padding: 42px 18px;
+    }
+}
+
+@media(max-width:380px) {
+    .services-page .liquid-service-card {
+        grid-template-columns: 1fr;
+    }
+
+    .services-page .service-photo {
+        height: 220px;
+    }
+}
+
+/* Respect reduced-motion settings */
+@media(prefers-reduced-motion: reduce) {
+    .services-page *,
+    .services-page *::before,
+    .services-page *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
 
 
 /* ==================================
