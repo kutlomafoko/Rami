@@ -1,90 +1,79 @@
-// Shared navigation, gallery filters and booking form demo
-document.addEventListener('DOMContentLoaded', () => {
-  const toggle = document.querySelector('.menu-toggle');
-  const nav = document.querySelector('.nav-links');
 
-  if (toggle && nav) {
-    toggle.addEventListener('click', () => {
-      const isOpen = nav.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', String(isOpen));
-      toggle.textContent = isOpen ? '×' : '☰';
+/* =========================================
+   RAMI'S ARTISTRY - MAIN JAVASCRIPT
+========================================= */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+
+    /* =====================================
+       MOBILE NAVIGATION
+    ===================================== */
+
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    if (menuToggle && navLinks) {
+
+        menuToggle.addEventListener("click", () => {
+
+            const isOpen = navLinks.classList.toggle("open");
+
+            menuToggle.setAttribute("aria-expanded", String(isOpen));
+
+            menuToggle.textContent = isOpen ? "×" : "☰";
+
+        });
+
+        navLinks.querySelectorAll("a").forEach(link => {
+
+            link.addEventListener("click", () => {
+
+                navLinks.classList.remove("open");
+
+                menuToggle.setAttribute("aria-expanded", "false");
+
+                menuToggle.textContent = "☰";
+
+            });
+
+        });
+
+    }
+
+
+    /* =====================================
+       COPYRIGHT YEAR
+    ===================================== */
+
+    document.querySelectorAll("[data-year]").forEach(element => {
+
+        element.textContent = new Date().getFullYear();
+
     });
-  }
 
-  document.querySelectorAll('[data-year]').forEach(el => {
-    el.textContent = new Date().getFullYear();
-  });
 
-  const filterButtons = document.querySelectorAll('.filter-btn');
-  const galleryCards = document.querySelectorAll('.gallery-card');
+    /* =====================================
+       WHATSAPP BOOKING
+    ===================================== */
 
-  filterButtons.forEach(button => {
-    button.addEventListener('click', () => {
-      filterButtons.forEach(item =>
-        item.classList.remove('active')
-      );
+    const bookingForm = document.getElementById("bookingForm");
 
-      button.classList.add('active');
+    if (bookingForm) {
 
-      const filter = button.dataset.filter;
+        bookingForm.addEventListener("submit", event => {
 
-      galleryCards.forEach(card => {
-        card.hidden =
-          filter !== 'all' &&
-          card.dataset.category !== filter;
-      });
-    });
-  });
+            event.preventDefault();
 
-  const dateInput = document.querySelector('#date');
+            const businessWhatsApp = "26776301910";
 
-  if (dateInput) {
-    const today = new Date();
-    const localDate = new Date(
-      today.getTime() - today.getTimezoneOffset() * 60000
-    ).toISOString().split('T')[0];
+            const name = document.getElementById("name").value.trim();
+            const phone = document.getElementById("phone").value.trim();
+            const service = document.getElementById("service").value;
+            const date = document.getElementById("date").value;
+            const message = document.getElementById("message").value.trim();
 
-    dateInput.min = localDate;
-  }
-
-  const bookingForm = document.querySelector('#bookingForm');
-
-  if (bookingForm) {
-    bookingForm.addEventListener('submit', event => {
-      event.preventDefault();
-
-      const notice = document.querySelector('#formNotice');
-
-      notice.textContent =
-        'Your details are ready! This is a demo only — connect a form service to actually receive appointment requests.';
-
-      notice.classList.add('success');
-      bookingForm.reset();
-    });
-  }
-});
-
-// RAMI'S ARTISTRY - WHATSAPP BOOKINGS
-
-const bookingForm = document.getElementById("bookingForm");
-
-if (bookingForm) {
-
-    bookingForm.addEventListener("submit", function(event) {
-
-        event.preventDefault();
-
-        // CHANGE THIS TO YOUR WHATSAPP NUMBER
-        // Include your country code, without + or spaces.
-        const businessWhatsApp = "26776301910";
-
-        const name = document.getElementById("name").value;
-        const phone = document.getElementById("phone").value;
-        const service = document.getElementById("service").value;
-        const date = document.getElementById("date").value;
-        const message = document.getElementById("message").value;
-
-        const whatsappMessage =
+            const whatsappMessage =
 `💜 RAMI'S ARTISTRY - NEW BOOKING 💜
 
 Hello! I would like to book an appointment.
@@ -99,338 +88,309 @@ ${message || "No additional details."}
 
 Thank you!`;
 
-        const whatsappURL =
-            "https://wa.me/" + businessWhatsApp +
-            "?text=" + encodeURIComponent(whatsappMessage);
+            const whatsappURL =
+                "https://wa.me/" + businessWhatsApp +
+                "?text=" + encodeURIComponent(whatsappMessage);
 
-        window.open(whatsappURL, "_blank");
+            window.open(whatsappURL, "_blank");
 
-    });
+        });
 
-}
-
-
-/* =====================================
-   RAMI'S ARTISTRY - WEBSITE JAVASCRIPT
-===================================== */
+    }
 
 
-/* MOBILE MENU */
+    /* =====================================
+       BOOKING DATE - PREVENT PAST DATES
+    ===================================== */
 
-const menuToggle = document.querySelector(".menu-toggle");
-const navLinks = document.querySelector(".nav-links");
+    const dateInput = document.querySelector("#date");
 
-if (menuToggle && navLinks) {
+    if (dateInput) {
 
-    menuToggle.addEventListener("click", () => {
+        const today = new Date();
 
-        const isOpen = navLinks.classList.toggle("open");
+        const localDate = new Date(
+            today.getTime() - today.getTimezoneOffset() * 60000
+        ).toISOString().split("T")[0];
 
-        menuToggle.setAttribute("aria-expanded", isOpen);
+        dateInput.min = localDate;
 
-        menuToggle.textContent = isOpen ? "×" : "☰";
+    }
 
-    });
 
-    navLinks.querySelectorAll("a").forEach(link => {
+    /* =====================================
+       GALLERY FILTERS
+       Supports old and redesigned gallery
+    ===================================== */
 
-        link.addEventListener("click", () => {
+    const filterButtons = document.querySelectorAll(".filter-btn");
 
-            navLinks.classList.remove("open");
+    const galleryCards = document.querySelectorAll(".gallery-card");
 
-            menuToggle.setAttribute("aria-expanded", "false");
+    const thumbnailCards = document.querySelectorAll(".thumbnail-card");
 
-            menuToggle.textContent = "☰";
+
+    /* OLD GALLERY FILTER */
+
+    filterButtons.forEach(button => {
+
+        button.addEventListener("click", event => {
+
+            filterButtons.forEach(item => {
+
+                item.classList.remove("active");
+
+            });
+
+            button.classList.add("active");
+
+            const filter = button.dataset.filter;
+
+            // Old gallery cards
+
+            galleryCards.forEach(card => {
+
+                card.hidden =
+                    filter !== "all" &&
+                    card.dataset.category !== filter;
+
+            });
+
+
+            // Water ripple
+
+            const rectangle = button.getBoundingClientRect();
+
+            button.style.setProperty(
+                "--ripple-x",
+                (event.clientX - rectangle.left) + "px"
+            );
+
+            button.style.setProperty(
+                "--ripple-y",
+                (event.clientY - rectangle.top) + "px"
+            );
+
+            button.classList.remove("ripple-active");
+
+            void button.offsetWidth;
+
+            button.classList.add("ripple-active");
+
+            setTimeout(() => {
+
+                button.classList.remove("ripple-active");
+
+            }, 900);
+
+
+            // New gallery
+
+            if (thumbnailCards.length) {
+
+                filterNewGallery(filter);
+
+            }
 
         });
 
     });
 
-}
 
+    /* =====================================
+       REDESIGNED GALLERY
+    ===================================== */
 
-/* AUTOMATIC COPYRIGHT YEAR */
+    const featuredImage = document.getElementById("featuredImage");
 
-document.querySelectorAll("[data-year]").forEach(element => {
+    const featuredTitle = document.getElementById("featuredTitle");
 
-    element.textContent = new Date().getFullYear();
+    const featuredDescription = document.getElementById("featuredDescription");
 
-});
+    const imageCounter = document.getElementById("imageCounter");
 
+    const previousButton = document.querySelector(".previous-design");
 
-/* =====================================
-   GALLERY FILTERS AND WATER RIPPLE
-===================================== */
+    const nextButton = document.querySelector(".next-design");
 
-const filterButtons = document.querySelectorAll(".filter-btn");
 
-const thumbnailCards = document.querySelectorAll(".thumbnail-card");
+    let currentCategory = "all";
 
-const featuredImage = document.getElementById("featuredImage");
+    let currentDesign = 0;
 
-const featuredTitle = document.getElementById("featuredTitle");
 
-const featuredDescription = document.getElementById("featuredDescription");
+    function getVisibleDesigns() {
 
-const imageCounter = document.getElementById("imageCounter");
+        return Array.from(thumbnailCards).filter(card => {
 
-const previousButton = document.querySelector(".previous-design");
+            return currentCategory === "all" ||
+                card.dataset.category === currentCategory;
 
-const nextButton = document.querySelector(".next-design");
+        });
 
+    }
 
-let currentCategory = "all";
 
-let currentDesign = 0;
+    function showDesign(card) {
 
+        if (!card || !featuredImage) return;
 
-/* GET VISIBLE DESIGNS */
+        const visibleDesigns = getVisibleDesigns();
 
-function getVisibleDesigns() {
+        currentDesign = visibleDesigns.indexOf(card);
 
-    return Array.from(thumbnailCards).filter(card => {
+        if (currentDesign < 0) return;
 
-        return currentCategory === "all" ||
-               card.dataset.category === currentCategory;
 
-    });
+        thumbnailCards.forEach(item => {
 
-}
+            item.classList.remove("selected");
 
+        });
 
-/* UPDATE FEATURED DESIGN */
+        card.classList.add("selected");
 
-function showDesign(card) {
 
-    if (!card || !featuredImage) return;
+        featuredImage.classList.add("changing");
 
-    const visibleDesigns = getVisibleDesigns();
+        featuredImage.src = card.dataset.image;
 
-    currentDesign = visibleDesigns.indexOf(card);
+        featuredImage.alt = card.dataset.title + " nail design";
 
-    if (currentDesign < 0) return;
 
+        featuredImage.onload = () => {
 
-    // Highlight selected thumbnail
+            featuredImage.classList.remove("changing");
 
-    thumbnailCards.forEach(item => {
+        };
 
-        item.classList.remove("selected");
+        featuredImage.onerror = () => {
 
-    });
+            featuredImage.classList.remove("changing");
 
-    card.classList.add("selected");
+        };
 
 
-    // Change featured image
+        if (featuredTitle) {
 
-    featuredImage.classList.add("changing");
+            featuredTitle.textContent = card.dataset.title;
 
-    const newImage = card.dataset.image;
+        }
 
-    featuredImage.src = newImage;
+        if (featuredDescription) {
 
-    featuredImage.alt = card.dataset.title + " nail design";
+            featuredDescription.textContent = card.dataset.description;
 
+        }
 
-    featuredImage.onload = () => {
+        if (imageCounter) {
 
-        featuredImage.classList.remove("changing");
+            imageCounter.textContent =
+                String(currentDesign + 1).padStart(2, "0") +
+                " / " +
+                String(visibleDesigns.length).padStart(2, "0");
 
-    };
+        }
 
-    featuredImage.onerror = () => {
+    }
 
-        featuredImage.classList.remove("changing");
 
-    };
+    function filterNewGallery(category) {
 
+        currentCategory = category;
 
-    // Change design information
+        let firstVisibleCard = null;
 
-    featuredTitle.textContent = card.dataset.title;
+        thumbnailCards.forEach(card => {
 
-    featuredDescription.textContent = card.dataset.description;
+            const matches =
+                category === "all" ||
+                card.dataset.category === category;
 
+            card.classList.toggle("hidden", !matches);
 
-    // Update image number
+            if (matches && !firstVisibleCard) {
 
-    imageCounter.textContent =
-        String(currentDesign + 1).padStart(2, "0") +
-        " / " +
-        String(visibleDesigns.length).padStart(2, "0");
+                firstVisibleCard = card;
 
-}
+            }
 
+        });
 
-/* FILTER DESIGNS */
+        if (firstVisibleCard) {
 
-function filterGallery(category) {
+            showDesign(firstVisibleCard);
 
-    currentCategory = category;
+        }
 
-    let firstVisibleCard = null;
+    }
 
 
     thumbnailCards.forEach(card => {
 
-        const matches =
-            category === "all" ||
-            card.dataset.category === category;
+        card.addEventListener("click", () => {
 
-        card.classList.toggle("hidden", !matches);
-
-        if (matches && !firstVisibleCard) {
-
-            firstVisibleCard = card;
-
-        }
-
-    });
-
-
-    // Automatically show the first design in the selected category
-
-    if (firstVisibleCard) {
-
-        showDesign(firstVisibleCard);
-
-    }
-
-}
-
-
-/* WATER RIPPLE BUTTON EFFECT */
-
-filterButtons.forEach(button => {
-
-    button.addEventListener("click", event => {
-
-        const rectangle = button.getBoundingClientRect();
-
-        const x = event.clientX - rectangle.left;
-
-        const y = event.clientY - rectangle.top;
-
-
-        button.style.setProperty("--ripple-x", x + "px");
-
-        button.style.setProperty("--ripple-y", y + "px");
-
-
-        // Restart ripple animation
-
-        button.classList.remove("ripple-active");
-
-        void button.offsetWidth;
-
-        button.classList.add("ripple-active");
-
-
-        // Change active category
-
-        filterButtons.forEach(item => {
-
-            item.classList.remove("active");
-
-            item.setAttribute("aria-pressed", "false");
+            showDesign(card);
 
         });
 
-        button.classList.add("active");
-
-        button.setAttribute("aria-pressed", "true");
-
-
-        // Filter gallery
-
-        filterGallery(button.dataset.filter);
-
-
-        setTimeout(() => {
-
-            button.classList.remove("ripple-active");
-
-        }, 900);
-
     });
 
-});
 
+    function moveDesign(direction) {
 
-/* =====================================
-   CLICK THUMBNAILS TO VIEW DESIGNS
-===================================== */
+        const visibleDesigns = getVisibleDesigns();
 
-thumbnailCards.forEach(card => {
+        if (!visibleDesigns.length) return;
 
-    card.addEventListener("click", () => {
+        currentDesign += direction;
 
-        showDesign(card);
+        if (currentDesign >= visibleDesigns.length) {
 
-    });
+            currentDesign = 0;
 
-});
+        }
 
+        if (currentDesign < 0) {
 
-/* =====================================
-   PREVIOUS AND NEXT DESIGN BUTTONS
-===================================== */
+            currentDesign = visibleDesigns.length - 1;
 
-function moveDesign(direction) {
+        }
 
-    const visibleDesigns = getVisibleDesigns();
-
-    if (!visibleDesigns.length) return;
-
-    currentDesign += direction;
-
-    // Loop back to the beginning or end
-
-    if (currentDesign >= visibleDesigns.length) {
-
-        currentDesign = 0;
+        showDesign(visibleDesigns[currentDesign]);
 
     }
 
-    if (currentDesign < 0) {
 
-        currentDesign = visibleDesigns.length - 1;
+    if (previousButton) {
+
+        previousButton.addEventListener("click", () => {
+
+            moveDesign(-1);
+
+        });
 
     }
 
-    showDesign(visibleDesigns[currentDesign]);
 
-}
+    if (nextButton) {
 
+        nextButton.addEventListener("click", () => {
 
-if (previousButton) {
+            moveDesign(1);
 
-    previousButton.addEventListener("click", () => {
+        });
 
-        moveDesign(-1);
-
-    });
-
-}
+    }
 
 
-if (nextButton) {
+    if (thumbnailCards.length && featuredImage) {
 
-    nextButton.addEventListener("click", () => {
+        filterNewGallery("all");
 
-        moveDesign(1);
+    }
 
-    });
+});
 
-}
-
-
-/* INITIAL GALLERY */
-
-if (thumbnailCards.length && featuredImage) {
-
-    filterGallery("all");
-
-}
-
+    
+        
