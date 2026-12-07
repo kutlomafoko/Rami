@@ -436,3 +436,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
 });
 
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => {
+        console.log("Rami's Artistry app is ready!");
+      })
+      .catch(error => {
+        console.error("App registration failed:", error);
+      });
+  });
+}
+
