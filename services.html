@@ -1,25 +1,284 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Services | Rami's Artistry</title><link rel="stylesheet" href="style.css"><script src="script.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services | Rami's Artistry</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
-<body>
+
+<body class="services-page">
+
+  <!-- EXISTING HEADER - MENU TOGGLE UNCHANGED -->
   <header class="site-header">
-    <a class="brand" href="index.html"><img src="file_00000000456c81fa98542d39effc6f70.png" alt="Rami's Artistry logo"><span>Rami's <b>Artistry</b></span></a>
-    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
-    <nav class="nav-links"><a href="index.html">Home</a><a href="gallery.html">Gallery</a><a class="active" href="services.html">Services</a><a href="booking.html" class="nav-cta">Book now ↗</a></nav>
+    <a class="brand" href="index.html">
+      <img src="file_00000000456c81fa98542d39effc6f70.png"
+           alt="Rami's Artistry logo">
+      <span>Rami's <b>Artistry</b></span>
+    </a>
+
+    <button class="menu-toggle"
+            aria-label="Open menu"
+            aria-expanded="false">☰</button>
+
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="gallery.html">Gallery</a>
+      <a class="active" href="services.html">Services</a>
+      <a href="booking.html" class="nav-cta">Book now ↗</a>
+    </nav>
   </header>
-  <main class="page-main">
-    <section class="page-heading"><p class="eyebrow">A LOOK FOR EVERY MOOD</p><h1>Services & <em>Prices</em></h1><p>Choose your favourite way to add a little polish to your day.</p></section>
-    <section class="service-grid">
-      <article class="service-card glass"><div class="service-icon">♡</div><p class="eyebrow">THE CLASSICS</p><h2>Classic Manicure</h2><p>A neat, polished look with a touch of everyday elegance.</p><div class="price">P120 <small>from</small></div><a class="text-link" href="booking.html">Book this service →</a></article>
-      <article class="service-card glass featured"><div class="service-icon">✧</div><p class="eyebrow">A LITTLE EXTRA</p><h2>Gel Polish</h2><p>A glossy finish for a beautiful, long-lasting look.</p><div class="price">P180 <small>from</small></div><a class="text-link" href="booking.html">Book this service →</a></article>
-      <article class="service-card glass"><div class="service-icon">✿</div><p class="eyebrow">MAKE IT YOURS</p><h2>Nail Art</h2><p>Personalised details, patterns and creative designs.</p><div class="price">P250 <small>from</small></div><a class="text-link" href="booking.html">Book this service →</a></article>
-      <article class="service-card glass"><div class="service-icon">❀</div><p class="eyebrow">THE FINISHING TOUCH</p><h2>Nail Repair</h2><p>A little refresh for a nail that needs extra care.</p><div class="price">P30 <small>from</small></div><a class="text-link" href="booking.html">Book this service →</a></article>
+
+
+  <main class="services-showroom">
+
+    <!-- HERO -->
+    <section class="services-hero">
+
+      <div class="hero-water water-one"></div>
+      <div class="hero-water water-two"></div>
+
+      <div class="services-hero-copy">
+        <p class="services-eyebrow">
+          <span></span> A LITTLE LUXURY FOR YOUR NAILS
+        </p>
+
+        <h1>
+          Services &
+          <em>Prices.</em>
+        </h1>
+
+        <p class="services-intro">
+          Discover your favourite way to shine.
+          Beautiful details, creative designs and
+          a little moment just for you.
+        </p>
+
+        <a href="#our-services" class="showroom-button">
+          Explore our services <span>↓</span>
+        </a>
+      </div>
+
+      <div class="hero-orbit">
+        <div class="orbit-ring"></div>
+        <div class="orbit-glow"></div>
+
+        <img
+          src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=900&q=85"
+          alt="Elegant manicure with glossy nail polish">
+
+        <div class="orbit-label">
+          <span>♡</span>
+          Your beauty, your artistry
+        </div>
+      </div>
+
+      <div class="water-drop drop-one"></div>
+      <div class="water-drop drop-two"></div>
+      <div class="water-drop drop-three"></div>
+
     </section>
-    <p class="gallery-note">Prices are starter placeholders in Botswana pula. Update them to your actual prices before publishing.</p>
+
+
+    <!-- SERVICE CARDS -->
+    <section class="services-section" id="our-services">
+
+      <div class="services-section-heading">
+        <p class="services-eyebrow">DISCOVER YOUR STYLE</p>
+        <h2>Choose your <em>experience.</em></h2>
+        <p>Tap a service to reveal its little glow.</p>
+      </div>
+
+
+      <div class="liquid-service-grid">
+
+        <!-- CLASSIC MANICURE -->
+        <article class="liquid-service-card">
+
+          <div class="service-photo">
+            <img
+              src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=85"
+              alt="Classic manicure">
+
+            <span class="photo-number">01</span>
+          </div>
+
+          <div class="service-content">
+
+            <p class="service-category">THE CLASSICS</p>
+
+            <h3>Classic Manicure</h3>
+
+            <p class="service-description">
+              A neat, polished look with a touch
+              of everyday elegance.
+            </p>
+
+            <div class="service-bottom">
+              <div class="service-price">
+                P120 <small>from</small>
+              </div>
+
+              <div class="service-symbol">♡</div>
+            </div>
+
+            <a href="booking.html" class="service-book">
+              Book this service <span>↗</span>
+            </a>
+
+          </div>
+        </article>
+
+
+        <!-- GEL POLISH -->
+        <article class="liquid-service-card featured-service">
+
+          <div class="service-photo">
+            <img
+              src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=800&q=85"
+              alt="Glossy gel polish">
+
+            <span class="photo-number">02</span>
+          </div>
+
+          <div class="service-content">
+
+            <p class="service-category">A LITTLE EXTRA</p>
+
+            <h3>Gel Polish</h3>
+
+            <p class="service-description">
+              A glossy finish for a beautiful,
+              long-lasting look.
+            </p>
+
+            <div class="service-bottom">
+              <div class="service-price">
+                P180 <small>from</small>
+              </div>
+
+              <div class="service-symbol">✧</div>
+            </div>
+
+            <a href="booking.html" class="service-book">
+              Book this service <span>↗</span>
+            </a>
+
+          </div>
+        </article>
+
+
+        <!-- NAIL ART -->
+        <article class="liquid-service-card">
+
+          <div class="service-photo">
+            <img
+              src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=800&q=85"
+              alt="Creative nail art">
+
+            <span class="photo-number">03</span>
+          </div>
+
+          <div class="service-content">
+
+            <p class="service-category">MAKE IT YOURS</p>
+
+            <h3>Nail Art</h3>
+
+            <p class="service-description">
+              Personalised details, patterns and
+              creative designs.
+            </p>
+
+            <div class="service-bottom">
+              <div class="service-price">
+                P250 <small>from</small>
+              </div>
+
+              <div class="service-symbol">✿</div>
+            </div>
+
+            <a href="booking.html" class="service-book">
+              Book this service <span>↗</span>
+            </a>
+
+          </div>
+        </article>
+
+
+        <!-- NAIL REPAIR -->
+        <article class="liquid-service-card">
+
+          <div class="service-photo">
+            <img
+              src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=800&q=85"
+              alt="Neat natural manicure">
+
+            <span class="photo-number">04</span>
+          </div>
+
+          <div class="service-content">
+
+            <p class="service-category">THE FINISHING TOUCH</p>
+
+            <h3>Nail Repair</h3>
+
+            <p class="service-description">
+              A little refresh for a nail that
+              needs extra care.
+            </p>
+
+            <div class="service-bottom">
+              <div class="service-price">
+                P30 <small>from</small>
+              </div>
+
+              <div class="service-symbol">❀</div>
+            </div>
+
+            <a href="booking.html" class="service-book">
+              Book this service <span>↗</span>
+            </a>
+
+          </div>
+        </article>
+
+      </div>
+
+
+      <div class="services-price-note">
+        <span>✧</span>
+        Prices are starter placeholders in Botswana pula.
+        Update them to your actual prices before publishing.
+      </div>
+
+    </section>
+
+
+    <!-- FINAL BOOKING BANNER -->
+    <section class="services-cta">
+      <div class="cta-water-glow"></div>
+
+      <p class="services-eyebrow">YOUR NEXT BEAUTY MOMENT</p>
+
+      <h2>Ready for a little <em>glow?</em></h2>
+
+      <p>Let's create something beautiful together.</p>
+
+      <a href="booking.html" class="showroom-button">
+        Book your appointment ↗
+      </a>
+    </section>
+
   </main>
-  <footer><span>© <span data-year></span> Rami's Artistry</span><span>NAIL • BEAUTY • SELFCARE</span></footer>
+
+
+  <footer>
+    <span>© <span data-year></span> Rami's Artistry</span>
+    <span>NAIL • BEAUTY • SELFCARE</span>
+  </footer>
+
 </body>
 </html>
