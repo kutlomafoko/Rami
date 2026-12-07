@@ -1,30 +1,298 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gallery | Rami's Artistry</title><link rel="stylesheet" href="style.css"><script src="script.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gallery | Rami's Artistry</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
-<body>
-  <header class="site-header">
-    <a class="brand" href="index.html"><img src="logo-1.png" alt="Rami's Artistry logo"><span>Rami's <b>Artistry</b></span></a>
-    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
-    <nav class="nav-links"><a href="index.html">Home</a><a class="active" href="gallery.html">Gallery</a><a href="services.html">Services</a><a href="booking.html" class="nav-cta">Book now ↗</a></nav>
-  </header>
-  <main class="page-main">
-    <section class="page-heading"><p class="eyebrow">A LITTLE NAIL INSPIRATION</p><h1>Our <em>Gallery</em></h1><p>Explore styles, colours and details we love.</p></section>
-    <div class="filter-row" aria-label="Filter gallery">
-      <button class="filter-btn active" data-filter="all">All designs</button><button class="filter-btn" data-filter="soft">Soft & simple</button><button class="filter-btn" data-filter="glam">Glam</button><button class="filter-btn" data-filter="art">Nail art</button>
-    </div>
-    <section class="gallery-grid">
-      <article class="gallery-card" data-category="soft"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=85" alt="Soft pink manicure"><span>Soft elegance</span></article>
-      <article class="gallery-card" data-category="glam"><img src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=800&q=85" alt="Glossy nail design"><span>Glossy glam</span></article>
-      <article class="gallery-card" data-category="art"><img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=800&q=85" alt="Creative nail art"><span>Creative details</span></article>
-      <article class="gallery-card" data-category="soft"><img src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=800&q=85" alt="Natural manicure"><span>Everyday pretty</span></article>
-      <article class="gallery-card" data-category="art"><img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=800&q=85" alt="Decorative manicure"><span>Artistry</span></article>
-      <article class="gallery-card" data-category="glam"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=85" alt="Elegant glossy nails"><span>Special occasion</span></article>
-    </section>
-    <p class="gallery-note">Photo inspiration is shown here. Replace these sample images with photos of your own nail sets as your portfolio grows.</p>
-  </main>
-  <footer><span>© <span data-year></span> Rami's Artistry</span><span>NAIL • BEAUTY • SELFCARE</span></footer>
+
+<body class="gallery-page">
+
+    <!-- NAVIGATION -->
+    <header class="site-header gallery-header">
+
+        <a class="brand" href="index.html">
+            <img src="logo-1.png" alt="Rami's Artistry logo">
+            <span>Rami's <b>Artistry</b></span>
+        </a>
+
+        <button class="menu-toggle"
+                aria-label="Open menu"
+                aria-expanded="false">
+            ☰
+        </button>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a class="active" href="gallery.html">Gallery</a>
+            <a href="services.html">Services</a>
+            <a href="booking.html" class="nav-cta">Book now ↗</a>
+        </nav>
+
+    </header>
+
+
+    <main class="gallery-experience">
+
+        <!-- HERO SECTION -->
+        <section class="gallery-hero">
+
+            <div class="hero-copy">
+
+                <p class="eyebrow">
+                    A LITTLE NAIL INSPIRATION
+                </p>
+
+                <h1>
+                    Our <em>Gallery</em>
+                </h1>
+
+                <p>
+                    Explore beautiful styles, colours and details
+                    created to make every fingertip special.
+                </p>
+
+                <div class="hero-decoration">
+                    ♡ Pretty nails. Beautiful moments. ♡
+                </div>
+
+            </div>
+
+            <div class="hero-art">
+                <div class="hero-orbit"></div>
+                <span class="hero-sparkle sparkle-one">✧</span>
+                <span class="hero-sparkle sparkle-two">✦</span>
+                <span class="hero-sparkle sparkle-three">♡</span>
+                <div class="hero-water-drop"></div>
+            </div>
+
+        </section>
+
+
+        <!-- WATER RIPPLE CATEGORY SELECTOR -->
+        <section class="gallery-filter-section">
+
+            <p class="filter-heading">EXPLORE OUR COLLECTIONS</p>
+
+            <div class="filter-row" aria-label="Filter gallery">
+
+                <button class="filter-btn active"
+                        type="button"
+                        data-filter="all"
+                        aria-pressed="true">
+                    <span>✧</span> All Designs
+                </button>
+
+                <button class="filter-btn"
+                        type="button"
+                        data-filter="soft"
+                        aria-pressed="false">
+                    <span>♡</span> Soft & Simple
+                </button>
+
+                <button class="filter-btn"
+                        type="button"
+                        data-filter="glam"
+                        aria-pressed="false">
+                    <span>◇</span> Glam
+                </button>
+
+                <button class="filter-btn"
+                        type="button"
+                        data-filter="art"
+                        aria-pressed="false">
+                    <span>✿</span> Nail Art
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- FEATURED DESIGN -->
+        <section class="featured-design">
+
+            <div class="featured-image-area">
+
+                <div class="featured-image-frame">
+
+                    <img
+                        id="featuredImage"
+                        src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1000&q=85"
+                        alt="Soft elegance nail design"
+                    >
+
+                    <span class="image-counter" id="imageCounter">
+                        01 / 06
+                    </span>
+
+                    <button class="gallery-arrow previous-design"
+                            type="button"
+                            aria-label="Previous design">
+                        ‹
+                    </button>
+
+                    <button class="gallery-arrow next-design"
+                            type="button"
+                            aria-label="Next design">
+                        ›
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="featured-details">
+
+                <span class="trending-label">
+                    ✧ FEATURED DESIGN
+                </span>
+
+                <h2 id="featuredTitle">
+                    Soft Elegance
+                </h2>
+
+                <div class="title-underline"></div>
+
+                <p id="featuredDescription">
+                    Timeless beauty with a modern touch.
+                </p>
+
+                <div class="design-features">
+                    <p>✓ Glossy finish</p>
+                    <p>✓ Elegant details</p>
+                    <p>✓ Perfect for any occasion</p>
+                </div>
+
+                <a href="booking.html" class="design-book-button">
+                    <span>♡</span> Book This Design ↗
+                </a>
+
+            </div>
+
+            <div class="glass-decoration glass-decoration-one"></div>
+            <div class="glass-decoration glass-decoration-two"></div>
+
+        </section>
+
+
+        <!-- DESIGN THUMBNAILS -->
+        <section class="thumbnail-section">
+
+            <div class="thumbnail-heading">
+                <p>MORE BEAUTIFUL DESIGNS</p>
+                <span>Choose a design to explore</span>
+            </div>
+
+            <div class="thumbnail-track" id="thumbnailTrack">
+
+                <button class="thumbnail-card selected"
+                        type="button"
+                        data-category="soft"
+                        data-title="Soft Elegance"
+                        data-description="Timeless beauty with a modern touch."
+                        data-image="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1000&q=85"
+                        aria-label="View Soft Elegance">
+
+                    <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=400&q=80" alt="Soft Elegance nails">
+                    <span>Soft Elegance</span>
+                </button>
+
+
+                <button class="thumbnail-card"
+                        type="button"
+                        data-category="glam"
+                        data-title="Glossy Glam"
+                        data-description="A beautiful glossy finish for a glamorous look."
+                        data-image="https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=1000&q=85"
+                        aria-label="View Glossy Glam">
+
+                    <img src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=400&q=80" alt="Glossy Glam nails">
+                    <span>Glossy Glam</span>
+                </button>
+
+
+                <button class="thumbnail-card"
+                        type="button"
+                        data-category="art"
+                        data-title="Creative Details"
+                        data-description="Artistic nail details with a playful finish."
+                        data-image="https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=1000&q=85"
+                        aria-label="View Creative Details">
+
+                    <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=400&q=80" alt="Creative nail art">
+                    <span>Creative Details</span>
+                </button>
+
+
+                <button class="thumbnail-card"
+                        type="button"
+                        data-category="soft"
+                        data-title="Everyday Pretty"
+                        data-description="Simple, delicate nails for everyday beauty."
+                        data-image="https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=1000&q=85"
+                        aria-label="View Everyday Pretty">
+
+                    <img src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=400&q=80" alt="Everyday Pretty nails">
+                    <span>Everyday Pretty</span>
+                </button>
+
+
+                <button class="thumbnail-card"
+                        type="button"
+                        data-category="art"
+                        data-title="Artistry"
+                        data-description="Creative details that make every set unique."
+                        data-image="https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=1000&q=85"
+                        aria-label="View Artistry">
+
+                    <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=400&q=80" alt="Artistry nails">
+                    <span>Artistry</span>
+                </button>
+
+
+                <button class="thumbnail-card"
+                        type="button"
+                        data-category="glam"
+                        data-title="Special Occasion"
+                        data-description="A polished look for your special moments."
+                        data-image="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1000&q=85"
+                        aria-label="View Special Occasion">
+
+                    <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=400&q=80" alt="Special Occasion nails">
+                    <span>Special Occasion</span>
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- BOTTOM MESSAGE -->
+        <section class="gallery-bottom">
+            <span>♡</span>
+            <p>Your style. Your moment. Your artistry.</p>
+            <a href="booking.html">Create your moment ↗</a>
+        </section>
+
+    </main>
+
+
+    <footer class="gallery-footer">
+
+        <span>© <span data-year></span> Rami's Artistry</span>
+
+        <span>NAIL • BEAUTY • SELFCARE</span>
+
+    </footer>
+
 </body>
 </html>
+
