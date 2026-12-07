@@ -2404,7 +2404,12 @@ footer {
         inset 0 0 20px #9d63e411;
 }
 
-
+.service-photo video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
 /* PRICE NOTE */
 
 .services-page .services-price-note {
