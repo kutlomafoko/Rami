@@ -1265,3 +1265,20 @@ footer {
         padding: 9px 13px;
     }
   }
+/* DULL LIQUID GLASS MOBILE MENU */
+
+@media (max-width: 760px) {
+
+    .nav-links {
+        background: rgba(224, 211, 245, 0.78) !important;
+
+        backdrop-filter: blur(22px);
+        -webkit-backdrop-filter: blur(22px);
+
+        border: 1px solid rgba(151, 105, 210, 0.3);
+
+        box-shadow:
+            0 8px 30px rgba(91, 48, 130, 0.12),
+            inset 0 1px 8px rgba(255, 255, 255, 0.4);
+    }
+}
