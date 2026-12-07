@@ -65,7 +65,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             event.preventDefault();
 
-            const businessWhatsApp = "26776301910";
+            const businessWhatsApp = "+267 76 883 879";
 
             const name = document.getElementById("name").value.trim();
             const phone = document.getElementById("phone").value.trim();
